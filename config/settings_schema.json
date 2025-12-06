@@ -1,0 +1,25 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Auravita V1",
+    "theme_author": "Giro Digital",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Cores e Estilo",
+    "settings": [
+      { "type": "header", "content": "Cores Principais" },
+      { "type": "color", "id": "color_primary", "label": "Cor Primária (Dourado)", "default": "#8C6A3E" },
+      { "type": "color", "id": "color_accent", "label": "Cor de Ação (Verde)", "default": "#1DBD38" },
+      { "type": "color", "id": "color_bg", "label": "Cor de Fundo (Bege)", "default": "#F5F1EA" },
+      { "type": "color", "id": "color_text", "label": "Cor do Texto", "default": "#333333" },
+      { "type": "header", "content": "Tipografia" },
+      { "type": "font_picker", "id": "type_header_font", "label": "Fonte de Títulos", "default": "helvetica_n7" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Fonte de Texto", "default": "helvetica_n4" },
+      { "type": "header", "content": "Favicon" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  }
+]

@@ -1,0 +1,511 @@
+{% comment %}
+  AURAVITA LANDING PAGE - V22.0 (TRANSFORMATION FIX)
+  Fix: Adicionado fallback Dourado Gradiente para a seção de Transformação.
+  Features: Full Width, Mobile UX Cards, Slider Infinito.
+{% endcomment %}
+
+<style>
+  /* ===========================================================
+     0. RESET & BASE
+     =========================================================== */
+  :root, body, html { margin: 0 !important; padding: 0 !important; max-width: 100vw !important; overflow-x: hidden !important; }
+  #MainContent, .content-for-layout, .shopify-section, .page-width { padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; }
+  .header-wrapper, header, .header, .announcement-bar, footer, .footer, .shopify-section-group-header-group, .shopify-section-group-footer-group, #shopify-section-header, #shopify-section-footer { display: none !important; }
+
+  /* 1. DESIGN SYSTEM */
+  .av-wrapper {
+    --c-primary: #8C6A3E; --c-secondary: #F5F1EA; --c-cta: #1DBD38; --c-cta-hover: #16962c;
+    --c-text: #333333; --c-white: #ffffff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--c-text); line-height: 1.5; width: 100%; overflow-x: hidden;
+  }
+  .av-wrapper img { max-width: 100%; height: auto; display: block; }
+  .av-container { max-width: 1140px; margin: 0 auto; padding: 0 20px; position: relative; }
+  .av-title-md { font-size: 2.2rem; color: var(--c-primary); text-align: center; font-weight: 800; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 0.5px; }
+  
+  .av-btn {
+    background-color: var(--c-cta); color: white; padding: 18px 30px; border-radius: 6px;
+    text-decoration: none; font-weight: 900; text-transform: uppercase; display: inline-block;
+    transition: all 0.3s ease; border: none; cursor: pointer; text-align: center;
+    box-shadow: 0 4px 15px rgba(29, 189, 56, 0.4); font-size: 1.1rem; letter-spacing: 0.5px; width: 100%;
+  }
+  .av-btn:hover { background-color: var(--c-cta-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(29, 189, 56, 0.5); }
+  @media(min-width: 768px) { .av-btn { width: auto; min-width: 300px; } }
+
+  /* 2. HERO FULL */
+  .av-hero-full { width: 100%; line-height: 0; display: block; position: relative; background: #8C6A3E; }
+  .av-hero-img-full { width: 100%; height: auto; object-fit: cover; display: block; }
+  @media(max-width: 768px) { .av-hero-full { min-height: 500px; } .av-hero-img-full { min-height: 500px; object-position: center top; } }
+
+  /* 3. TRUST BAR */
+  .av-trust { background-color: #E9E3D8; padding: 25px 0; width: 100%; border-bottom: 1px solid #d4cbb8; }
+  .av-trust-list { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 15px; list-style: none; padding: 0; margin: 0; }
+  .av-trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 700; color: #4a4a4a; text-transform: uppercase; white-space: nowrap; }
+  .av-trust-icon svg { width: 28px; height: 28px; fill: #9D7B48; display: block; flex-shrink: 0; }
+  @media(max-width: 1024px) {
+    .av-trust { padding: 15px 0; }
+    .av-trust-list { justify-content: flex-start; overflow-x: auto; padding-bottom: 5px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .av-trust-list::-webkit-scrollbar { display: none; } .av-trust-item { margin-right: 30px; }
+  }
+
+  /* ===========================================================
+     4. TARGET AUDIENCE (LAYOUT CORRIGIDO: 50/50)
+     =========================================================== */
+  .av-target {
+    position: relative;
+    background-size: cover;
+    background-position: center left; /* Mantém frascos na esquerda */
+    background-repeat: no-repeat;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding: 100px 0 120px 0; /* Aumentei padding inferior para não cortar */
+    display: block;
+    z-index: 1;
+    margin-bottom: -2px !important;
+  }
+
+  .av-target .av-container {
+    display: flex;
+    justify-content: flex-end; /* Força conteúdo para direita */
+    align-items: center;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .av-target-content {
+    width: 50%; /* Ocupa exatamente a metade direita */
+    max-width: 600px;
+    padding-left: 40px;
+    box-sizing: border-box;
+  }
+
+  .av-target h2 {
+    color: #8C6A3E;
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-align: left;
+    line-height: 1.1;
+  }
+
+  .av-target-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+  }
+
+  .av-target-list li {
+    margin-bottom: 18px;
+    padding-left: 35px;
+    position: relative;
+    font-size: 1.2rem;
+    color: #5a4a3a;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .av-target-list li::before {
+    content: '★';
+    color: #8C6A3E;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 1.4rem;
+  }
+
+  /* --- MOBILE CARD LAYOUT (Mantido e Ajustado) --- */
+  @media(max-width: 900px) {
+    .av-target {
+      padding: 350px 0 80px 0; /* Espaço topo para imagem, espaço base para respiro */
+      background-position: top center;
+      background-size: 100% auto; /* Garante que a imagem caiba na largura */
+      background-color: #F5F1EA; /* Preenche o resto com bege */
+    }
+    
+    .av-target .av-container {
+      justify-content: center;
+      align-items: flex-end;
+      padding: 0 15px;
+    }
+
+    .av-target-content {
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+      padding: 35px 25px;
+      background: rgba(255, 255, 255, 0.95); /* Card Branco */
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    .av-target h2 { font-size: 2rem; text-align: center; }
+    .av-target-list li { text-align: left; font-size: 1rem; }
+    
+    .av-target .av-btn {
+      width: 100% !important;
+      box-sizing: border-box;
+      padding: 18px;
+    }
+  }
+  /* ===========================================================
+     5. TRANSFORMATION (GOLD FIX)
+     =========================================================== */
+  .av-trans-full { position: relative; width: 100%; line-height: 0; margin-top: -2px !important; z-index: 2; }
+  
+  /* Fallback Dourado Bonito (Substitui o marrom feio) */
+  .av-trans-fallback {
+    width: 100%;
+    min-height: 500px;
+    background: linear-gradient(135deg, #b89562 0%, #967036 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .av-trans-btn-wrapper { position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); width: 100%; text-align: center; z-index: 3; }
+  .av-btn-large { 
+    background-color: #1DBD38; color: white; font-size: 1.6rem; font-weight: 800; 
+    text-transform: uppercase; padding: 20px 60px; border-radius: 8px; 
+    text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.4); 
+  }
+  @media(max-width: 768px) { .av-trans-btn-wrapper { bottom: 10%; } .av-btn-large { font-size: 1.1rem; padding: 15px 30px; width: 90%; } }
+
+  /* 6. OFFERS */
+  .av-offers { padding: 80px 0; background: #fff; }
+  .av-offers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: flex-end; }
+  .av-card { border: 2px solid #e0e0e0; border-radius: 15px; padding: 25px; background: white; text-align: center; position: relative; transition: transform 0.3s; }
+  .av-card:hover { transform: translateY(-10px); border-color: var(--c-primary); }
+  .av-card.best-seller { border: 3px solid var(--c-primary); transform: scale(1.05); z-index: 2; box-shadow: 0 15px 40px rgba(140, 106, 62, 0.15); }
+  .av-card img { height: 220px; object-fit: contain; margin: 0 auto 15px; }
+  .av-card h3 { font-size: 1.5rem; color: #333; margin-bottom: 10px; font-weight: 700; }
+  .av-price-box { margin: 15px 0; }
+  .av-price-val { font-size: 2.8rem; font-weight: 800; color: #1DBD38; line-height: 1; }
+  .av-price-per { font-size: 0.9rem; color: #666; text-transform: uppercase; font-weight: bold; margin-top: 5px; }
+  .av-savings { background: #ffebeb; color: #d32f2f; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; display: inline-block; margin-top: 10px; }
+  .av-guarantee { font-size: 0.8rem; color: #8C6A3E; margin-top: 15px; font-weight: 700; text-transform: uppercase; display: flex; justify-content: center; gap: 5px; }
+  .av-btn-cart { background: #1DBD38; color: white; border: none; width: 100%; padding: 15px; border-radius: 8px; font-weight: 800; cursor: pointer; margin: 20px 0 10px; font-size: 1.1rem; text-transform: uppercase; box-shadow: 0 4px 0 #159c2d; transition: 0.2s; }
+  .av-btn-cart:hover { transform: translateY(2px); box-shadow: 0 2px 0 #159c2d; }
+  .av-total { font-size: 0.85rem; color: #888; border-top: 1px solid #eee; padding-top: 15px; margin-top: 10px; }
+  @media(max-width: 900px) { 
+    .av-offers-grid { display: flex; overflow-x: auto; gap: 20px; padding: 20px 10px; scroll-snap-type: x mandatory; }
+    .av-card { min-width: 280px; scroll-snap-align: center; } .av-card.best-seller { transform: none; border-width: 3px; }
+  }
+
+  /* 7. TESTIMONIALS */
+  .av-testi { padding: 80px 0; background: #f9f9f9; position: relative; }
+  .av-testi-scroll { display: flex; gap: 30px; overflow-x: auto; padding: 30px 10px; scroll-snap-type: x mandatory; scroll-behavior: smooth; -ms-overflow-style: none; scrollbar-width: none; }
+  .av-testi-scroll::-webkit-scrollbar { display: none; }
+  .av-testi-card { flex: 0 0 340px; scroll-snap-align: center; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; border: 1px solid #eee; position: relative; }
+  .av-testi-card:hover { transform: translateY(-5px); }
+  .av-testi-card::before { content: '❝'; position: absolute; top: 15px; left: 20px; font-size: 4rem; color: #f2f2f2; font-family: serif; z-index: 0; }
+  .av-testi-img { width: 100%; height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; background: #f0f0f0; position: relative; z-index: 1; }
+  .av-testi-card p { font-style: italic; color: #555; margin-bottom: 20px; font-size: 1rem; line-height: 1.6; position: relative; z-index: 1; }
+  .av-testi-card strong { color: #8C6A3E; text-transform: uppercase; font-size: 0.9rem; display: block; border-top: 1px solid #eee; padding-top: 15px; font-weight: 800; }
+  .av-nav-btn { position: absolute; top: 55%; transform: translateY(-50%); width: 50px; height: 50px; background: white; border: 1px solid #ddd; border-radius: 50%; color: #8C6A3E; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+  .av-nav-btn:hover { background: #8C6A3E; color: white; border-color: #8C6A3E; }
+  .av-prev { left: -25px; } .av-next { right: -25px; }
+  @media(min-width: 990px) { .av-testi-scroll { justify-content: center; } }
+  @media(max-width: 768px) { .av-testi-card { flex: 0 0 300px; } .av-nav-btn { display: none; } }
+
+  /* 8. BIO */
+  .av-bio { padding: 0; background: white; position: relative; overflow: hidden; }
+  .av-bio::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; background-color: #94743B; z-index: 1; }
+  .av-bio .av-container { position: relative; z-index: 2; padding-bottom: 0; }
+  .av-bio-flex { display: flex; flex-direction: column; gap: 40px; }
+  .av-bio-txt { flex: 1; padding-top: 60px; padding-bottom: 60px; text-align: left; }
+  .av-bio-txt h2 { color: #94743B; font-size: 2.4rem; font-weight: 700; margin-bottom: 5px; line-height: 1.1; }
+  .av-bio-subtitle { color: #666; font-size: 1.1rem; margin-bottom: 30px; display: block; font-weight: 400; }
+  .av-bio-body { font-size: 0.95rem; color: #444; line-height: 1.6; text-align: justify; }
+  .av-bio-body p { margin-bottom: 20px; }
+  .av-bio-signature { margin-top: 30px; color: #94743B; font-weight: 700; font-size: 1rem; line-height: 1.4; }
+  .av-bio-signature span { display: block; color: #666; font-weight: 400; font-size: 0.9rem; }
+  .av-bio-img-wrapper { flex: 1; position: relative; display: flex; align-items: flex-end; justify-content: flex-end; min-height: 400px; }
+  .av-bio-img-wrapper img { width: 100%; max-width: 550px; height: auto; display: block; position: relative; z-index: 3; margin-bottom: 0; }
+  @media(min-width: 990px) { .av-bio-flex { flex-direction: row; align-items: flex-end; gap: 60px; } .av-bio-img-wrapper img { max-height: 700px; object-fit: contain; margin-right: -50px; } .av-bio::after { height: 140px; } .av-bio-txt { padding-bottom: 160px; } }
+  @media(max-width: 768px) { .av-bio::after { height: 60px; } .av-bio-txt { padding-bottom: 40px; } .av-bio-img-wrapper { justify-content: center; min-height: auto; } .av-bio-img-wrapper img { margin-right: 0; max-width: 100%; } }
+
+  /* 9. FAQ */
+  .av-faq { padding: 80px 0; background: var(--c-secondary); position: relative; z-index: 2; }
+  .av-faq-header { text-align: center; margin-bottom: 50px; }
+  .av-faq-header::after { content: ''; display: block; width: 100px; height: 3px; background: #8C6A3E; margin: 20px auto 0; }
+  .av-details { background: white; margin-bottom: 15px; padding: 20px; border-radius: 8px; cursor: pointer; border: 1px solid #ddd; transition: all 0.3s; }
+  .av-details[open] { border-color: #8C6A3E; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+  .av-summary { font-weight: 700; color: #8C6A3E; display: flex; justify-content: space-between; font-size: 1.1rem; list-style: none; align-items: center; }
+  .av-summary::-webkit-details-marker { display: none; }
+  .av-summary span { font-size: 1.5rem; font-weight: 300; line-height: 1; }
+  .av-details[open] .av-summary span { transform: rotate(45deg); }
+  .av-faq-answer { padding-top: 15px; color: #555; line-height: 1.6; border-top: 1px solid #f0f0f0; margin-top: 15px; }
+</style>
+
+<div class="av-wrapper">
+
+  <!-- 1. HERO -->
+  <section class="av-hero-full">
+    {%- if section.settings.image_desktop != blank -%}
+      <picture>
+        <source media="(min-width: 768px)" srcset="{{ section.settings.image_desktop | image_url: width: 2000 }}">
+        <img src="{{ section.settings.image_mobile | default: section.settings.image_desktop | image_url: width: 800 }}" class="av-hero-img-full" loading="eager">
+      </picture>
+    {%- else -%}
+      <picture>
+         <source media="(min-width: 768px)" srcset="https://cdn.shopify.com/s/files/1/0955/7655/5904/files/banner-principal.png?v=1764674698">
+         <img src="https://cdn.shopify.com/s/files/1/0955/7655/5904/files/banner-principal.png?v=1764674698" class="av-hero-img-full">
+      </picture>
+    {%- endif -%}
+  </section>
+
+  <!-- 2. TRUST BAR -->
+  <div class="av-trust">
+    <div class="av-container">
+      <ul class="av-trust-list">
+        <li class="av-trust-item"><span class="av-trust-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span> PAGO TRAS RECEPCIÓN</li>
+        <li class="av-trust-item"><span class="av-trust-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></span> ENVÍO GRATUITO</li>
+        <li class="av-trust-item"><span class="av-trust-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/><path d="M12 12c-2.3 0-4.6-.9-6-2.5v4c0 3.6 2.5 6.9 6 7.9 3.5-1 6-4.3 6-7.9V9.5c-1.4 1.6-3.7 2.5-6 2.5z"/></svg></span> PAGOS CON TARJETA</li>
+        <li class="av-trust-item"><span class="av-trust-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h-3V9.5c0-1.66 1.34-3 3-3s3 1.34 3 3v2.49h-3z"/></svg></span> SITIO WEB SEGURO</li>
+      </ul>
+    </div>
+  </div>
+
+ <!-- 3. TARGET -->
+  <section class="av-target">
+    
+    <!-- Camada de Fundo (Imagem Absoluta) -->
+    <div style="position:absolute; inset:0; z-index:0;">
+      {% if section.settings.target_image != blank %}
+        <picture>
+          <source media="(min-width: 901px)" srcset="{{ section.settings.target_image | image_url: width: 2000 }}">
+          <!-- Mobile usa a imagem mobile ou desktop como fallback -->
+          <img src="{{ section.settings.target_image_mobile | default: section.settings.target_image | image_url: width: 800 }}" 
+               style="width:100%; height:100%; object-fit:cover; object-position: center left;">
+        </picture>
+      {% else %}
+        <img src="https://cdn.shopify.com/s/files/1/0955/7655/5904/files/banner-2.png?v=1764674697" 
+             style="width:100%; height:100%; object-fit:cover; object-position: center left;">
+      {% endif %}
+    </div>
+
+    <div class="av-container">
+      <div class="av-target-content">
+        <h2>{{ section.settings.target_heading | default: "¿PARA QUIÉN ES?" }}</h2>
+        <ul class="av-target-list">
+          {% if section.settings.target_list != blank %}
+            {{ section.settings.target_list }}
+          {% else %}
+            <li>Quienes están comenzando una dieta.</li>
+            <li>Quienes sufren de retención de líquidos.</li>
+            <li>Quienes tienen compulsión por el azúcar.</li>
+            <li>Quienes se sienten cansados durante el día.</li>
+            <li>Quienes ya entrenan pero no logran ver progresos.</li>
+          {% endif %}
+        </ul>
+        <a href="#offers" class="av-btn" style="width: 100%;">{{ section.settings.target_cta | default: "¡QUIERO MI EQUILIBRIO!" }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TRANSFORMATION -->
+  <section class="av-trans-full">
+    <a href="#offers" style="display: block; position: relative;">
+      {%- if section.settings.trans_desktop != blank -%}
+        <picture>
+          <source media="(min-width: 768px)" srcset="{{ section.settings.trans_desktop | image_url: width: 2000 }}">
+          <img src="{{ section.settings.trans_mobile | default: section.settings.trans_desktop | image_url: width: 800 }}" class="av-trans-img-full" style="width:100%; display:block;">
+        </picture>
+      {%- else -%}
+        <div class="av-trans-fallback">
+          <p>LA TRANSFORMACIÓN QUE TU CUERPO MERECE</p>
+        </div>
+      {%- endif -%}
+      <div class="av-trans-btn-wrapper"><span class="av-btn-large">{{ section.settings.trans_cta | default: "COMPRAR AHORA MISMO" }}</span></div>
+    </a>
+  </section>
+
+  <!-- 5. OFERTAS -->
+  <section id="offers" class="av-offers">
+    <div class="av-container">
+      <h2 class="av-title-md">{{ section.settings.offers_heading | default: "Acelere La Pérdida De Peso" }}</h2>
+      <div class="av-offers-grid">
+        <!-- CARD 1 -->
+        <div class="av-card">
+          <img src="{% if section.settings.prod_img != blank %}{{ section.settings.prod_img | image_url: width: 300 }}{% else %}https://placehold.co/300x400/png?text=Pote{% endif %}" style="height:180px; object-fit:contain; margin:0 auto;">
+          <h3>1 FRASCO</h3>
+          <div class="av-price-box"><div class="av-price-val">159 R$</div><div class="av-price-per">Por Frasco</div></div>
+          <div class="av-savings">AHORRAS 67R$</div>
+          <div class="av-guarantee">🛡️ GARANTÍA DE 60 DÍAS</div>
+          <form method="post" action="/cart/add"><input type="hidden" name="id" value="{{ section.settings.prod_id_1 }}"><button type="submit" class="av-btn-cart">AÑADIR AL CARRITO</button></form>
+          <div class="av-total">TOTAL: 159 R$ + ENTREGA</div>
+        </div>
+        <!-- CARD 2 -->
+        <div class="av-card best-seller">
+          <div style="background:#1DBD38; color:white; padding:5px; font-weight:bold; margin:-25px -25px 15px -25px; border-radius: 12px 12px 0 0; text-transform:uppercase;">Mais Vendido</div>
+          <img src="{% if section.settings.prod_img != blank %}{{ section.settings.prod_img | image_url: width: 300 }}{% else %}https://placehold.co/300x400/png?text=Pote{% endif %}" style="height:180px; object-fit:contain; margin:0 auto;">
+          <h3>3 FRASCOS</h3>
+          <div class="av-price-box"><div class="av-price-val">318 R$</div><div class="av-price-per">Por Frasco</div></div>
+          <div class="av-savings">AHORRAS 67R$</div>
+          <div class="av-guarantee">🛡️ GARANTÍA DE 60 DÍAS</div>
+          <form method="post" action="/cart/add"><input type="hidden" name="id" value="{{ section.settings.prod_id_2 }}"><button type="submit" class="av-btn-cart">AÑADIR AL CARRITO</button></form>
+          <div class="av-total">TOTAL: 226 R$ <s>159 R$</s> + ENTREGA</div>
+        </div>
+        <!-- CARD 3 -->
+        <div class="av-card">
+          <img src="{% if section.settings.prod_img != blank %}{{ section.settings.prod_img | image_url: width: 300 }}{% else %}https://placehold.co/300x400/png?text=Pote{% endif %}" style="height:180px; object-fit:contain; margin:0 auto;">
+          <h3>5 FRASCOS</h3>
+          <div class="av-price-box"><div class="av-price-val">497 R$</div><div class="av-price-per">Por Frasco</div></div>
+          <div class="av-savings">AHORRAS 67R$</div>
+          <div class="av-guarantee">🛡️ GARANTÍA DE 60 DÍAS</div>
+          <form method="post" action="/cart/add"><input type="hidden" name="id" value="{{ section.settings.prod_id_3 }}"><button type="submit" class="av-btn-cart">AÑADIR AL CARRITO</button></form>
+          <div class="av-total">TOTAL: 226 R$ <s>159 R$</s> + ENTREGA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIALS -->
+  <section class="av-testi">
+    <div class="av-container av-testi-container">
+      <h2 class="av-title-md">RELATOS</h2>
+      <button class="av-nav-btn av-prev" onclick="document.getElementById('av-testi-scroll').scrollBy({left: -340, behavior: 'smooth'})">&#10094;</button>
+      <button class="av-nav-btn av-next" onclick="document.getElementById('av-testi-scroll').scrollBy({left: 340, behavior: 'smooth'})">&#10095;</button>
+      <div class="av-testi-scroll" id="av-testi-scroll">
+        {%- for i in (1..12) -%}
+           {%- capture img_key -%}t{{ i }}_img{%- endcapture -%}
+           {%- capture txt_key -%}t{{ i }}_text{%- endcapture -%}
+           {%- capture aut_key -%}t{{ i }}_author{%- endcapture -%}
+           {%- assign t_img = section.settings[img_key] -%}
+           {%- assign t_txt = section.settings[txt_key] -%}
+           {%- assign t_aut = section.settings[aut_key] -%}
+           {%- if t_txt != blank -%}
+             <div class="av-testi-card">
+               {%- if t_img != blank -%}
+                 <img src="{{ t_img | image_url: width: 300 }}" class="av-testi-img">
+               {%- else -%}
+                 <img src="https://placehold.co/300x200/ddd/555?text=Antes+Depois" class="av-testi-img">
+               {%- endif -%}
+               <p>"{{ t_txt }}"</p>
+               <strong>{{ t_aut }}</strong>
+             </div>
+           {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BIO -->
+  <section class="av-bio">
+    <div class="av-container">
+      <div class="av-bio-flex">
+        <div class="av-bio-txt">
+           <h2 class="av-title-md" style="text-align:left; margin-bottom: 5px;">Dra. Marta González</h2>
+           <span style="color:#666; display:block; margin-bottom:20px;">Creadora del Método Reset 360 - AuraVita</span>
+           <div style="font-size:0.95rem; color:#444; line-height:1.6;">
+             {{ section.settings.bio_text | default: "He visto a muchas personas llorar..." }}
+           </div>
+           <div class="av-bio-signature">Dra. Marta González<span>Especialista en Metabolismo Humano</span></div>
+        </div>
+        <div class="av-bio-img-wrapper">
+           {%- if section.settings.doctor_image != blank -%}
+             <img src="{{ section.settings.doctor_image | image_url: width: 800 }}" loading="lazy" alt="Dra Marta">
+           {%- else -%}
+             <img src="https://cdn.shopify.com/s/files/1/0955/7655/5904/files/foto-doutora.png?v=1764674695" alt="Dra Marta">
+           {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="av-faq">
+    <div class="av-container" style="max-width: 800px;">
+      <div class="av-faq-header">
+        <h2 class="av-title-md" style="margin-bottom: 0;">Preguntas Frecuentes</h2>
+      </div>
+      {%- for i in (1..5) -%}
+         {%- capture q_key -%}q{{ i }}{%- endcapture -%}
+         {%- capture a_key -%}a{{ i }}{%- endcapture -%}
+         {%- assign question = section.settings[q_key] -%}
+         {%- assign answer = section.settings[a_key] -%}
+         {%- if question != blank -%}
+            <details class="av-details">
+              <summary class="av-summary">{{ question }} <span>+</span></summary>
+              <div class="av-faq-answer">{{ answer }}</div>
+            </details>
+         {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <div class="av-copyright" style="background: #8C6A3E; color: white; text-align: center; padding: 20px;">
+    <p>AURAVITA © 2025 | TODOS LOS DERECHOS RESERVADOS</p>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Auravita Landing Page",
+  "settings": [
+    { "type": "header", "content": "1. Hero Banner" },
+    { "type": "image_picker", "id": "image_desktop", "label": "Banner Desktop" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Banner Mobile" },
+    
+    { "type": "header", "content": "3. Para Quem É" },
+    { "type": "image_picker", "id": "target_image", "label": "Imagem de Fundo (Desk)" },
+    { "type": "image_picker", "id": "target_image_mobile", "label": "Imagem de Fundo (Mobile)" },
+    { "type": "text", "id": "target_heading", "label": "Título", "default": "¿PARA QUIÉN ES?" },
+    { "type": "html", "id": "target_list", "label": "Lista (HTML li)", "default": "<li>Item 1</li><li>Item 2</li>" },
+    { "type": "text", "id": "target_cta", "label": "Botão", "default": "QUIERO MI EQUILIBRIO" },
+
+    { "type": "header", "content": "4. Transformação" },
+    { "type": "image_picker", "id": "trans_desktop", "label": "Banner Desktop" },
+    { "type": "image_picker", "id": "trans_mobile", "label": "Banner Mobile" },
+    { "type": "text", "id": "trans_cta", "label": "Botão", "default": "COMPRAR AHORA MISMO" },
+
+    { "type": "header", "content": "5. Ofertas" },
+    { "type": "text", "id": "offers_heading", "label": "Título", "default": "Acelere La Pérdida De Peso" },
+    { "type": "image_picker", "id": "prod_img", "label": "Imagem Pote" },
+    { "type": "text", "id": "prod_id_1", "label": "ID Variante 1" },
+    { "type": "text", "id": "prod_id_2", "label": "ID Variante 2" },
+    { "type": "text", "id": "prod_id_3", "label": "ID Variante 3" },
+
+    { "type": "header", "content": "6. Depoimentos (Até 12)" },
+    { "type": "image_picker", "id": "t1_img", "label": "Foto 1" }, { "type": "textarea", "id": "t1_text", "label": "Texto 1" }, { "type": "text", "id": "t1_author", "label": "Nome 1" },
+    { "type": "image_picker", "id": "t2_img", "label": "Foto 2" }, { "type": "textarea", "id": "t2_text", "label": "Texto 2" }, { "type": "text", "id": "t2_author", "label": "Nome 2" },
+    { "type": "image_picker", "id": "t3_img", "label": "Foto 3" }, { "type": "textarea", "id": "t3_text", "label": "Texto 3" }, { "type": "text", "id": "t3_author", "label": "Nome 3" },
+    { "type": "image_picker", "id": "t4_img", "label": "Foto 4" }, { "type": "textarea", "id": "t4_text", "label": "Texto 4" }, { "type": "text", "id": "t4_author", "label": "Nome 4" },
+    { "type": "image_picker", "id": "t5_img", "label": "Foto 5" }, { "type": "textarea", "id": "t5_text", "label": "Texto 5" }, { "type": "text", "id": "t5_author", "label": "Nome 5" },
+    { "type": "image_picker", "id": "t6_img", "label": "Foto 6" }, { "type": "textarea", "id": "t6_text", "label": "Texto 6" }, { "type": "text", "id": "t6_author", "label": "Nome 6" },
+    { "type": "image_picker", "id": "t7_img", "label": "Foto 7" }, { "type": "textarea", "id": "t7_text", "label": "Texto 7" }, { "type": "text", "id": "t7_author", "label": "Nome 7" },
+    { "type": "image_picker", "id": "t8_img", "label": "Foto 8" }, { "type": "textarea", "id": "t8_text", "label": "Texto 8" }, { "type": "text", "id": "t8_author", "label": "Nome 8" },
+    { "type": "image_picker", "id": "t9_img", "label": "Foto 9" }, { "type": "textarea", "id": "t9_text", "label": "Texto 9" }, { "type": "text", "id": "t9_author", "label": "Nome 9" },
+    { "type": "image_picker", "id": "t10_img", "label": "Foto 10" }, { "type": "textarea", "id": "t10_text", "label": "Texto 10" }, { "type": "text", "id": "t10_author", "label": "Nome 10" },
+    { "type": "image_picker", "id": "t11_img", "label": "Foto 11" }, { "type": "textarea", "id": "t11_text", "label": "Texto 11" }, { "type": "text", "id": "t11_author", "label": "Nome 11" },
+    { "type": "image_picker", "id": "t12_img", "label": "Foto 12" }, { "type": "textarea", "id": "t12_text", "label": "Texto 12" }, { "type": "text", "id": "t12_author", "label": "Nome 12" },
+
+    { "type": "header", "content": "7. Bio" },
+    { "type": "richtext", "id": "bio_text", "label": "Texto Bio" },
+    { "type": "image_picker", "id": "doctor_image", "label": "Foto Doutora" },
+
+    { "type": "header", "content": "8. FAQ" },
+    { "type": "text", "id": "q1", "label": "P1" }, { "type": "richtext", "id": "a1", "label": "R1" },
+    { "type": "text", "id": "q2", "label": "P2" }, { "type": "richtext", "id": "a2", "label": "R2" },
+    { "type": "text", "id": "q3", "label": "P3" }, { "type": "richtext", "id": "a3", "label": "R3" },
+    { "type": "text", "id": "q4", "label": "P4" }, { "type": "richtext", "id": "a4", "label": "R4" },
+    { "type": "text", "id": "q5", "label": "P5" }, { "type": "richtext", "id": "a5", "label": "R5" }
+  ],
+  "presets": [
+    { "name": "Auravita Landing Page" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "main": {
+      "type": "auravita-landing",
+      "settings": {
+        "target_heading": "¿PARA QUIÉN ES?",
+        "target_list": "<li>Quienes están comenzando una dieta y desean resultados más rápidos.</li><li>Quienes sufren de retención de líquidos, hinchazón y metabolismo lento.</li><li>Quienes tienen compulsión emocional por el azúcar.</li><li>Quienes se sienten cansados durante el día.</li><li>Quienes ya entrenan pero no logran ver progresos.</li>",
+        "target_cta": "¡QUIERO MI EQUILIBRIO AHORA MISMO!",
+        "trans_cta": "COMPRAR AHORA MISMO",
+        "offers_heading": "Acelere La Pérdida De Peso",
+        "bio_text": "<p>\"He visto a muchas personas llorar en mi consultorio... AuraVita no es solo una fórmula. Es mi compromiso con todos los que ya intentaron, sufrieron y pensaron en rendirse.\"</p>",
+        
+        "q1": "¿Cómo debo tomar AuraVita?",
+        "a1": "<p>La dosis recomendada es de <strong>1 cápsula al día</strong>, preferiblemente por la mañana, acompañada de un vaso de agua.</p>",
+        "q2": "¿Cuánto tiempo tarda en verse los resultados?",
+        "a2": "<p>Los resultados varían, pero el promedio es:<br><strong>7 a 14 días:</strong> Más energía.<br><strong>21 a 30 días:</strong> Mayor aceleración.<br><strong>45 a 60 días:</strong> Reducción perceptible.</p>",
+        "q3": "¿Tiene contraindicaciones?",
+        "a3": "<p>El producto no está indicado para gestantes, lactantes ni personas con alergia a los componentes.</p>",
+        "q4": "¿Contiene estimulantes o cafeína?",
+        "a4": "<p><strong>No.</strong> AuraVita no contiene cafeína, sinefrina ni estimulantes artificiales.</p>",
+        "q5": "¿Puedo tomarlo con otros suplementos?",
+        "a5": "<p><strong>¡Sí!</strong> Es compatible con Multivitamínicos, Omega 3, Colágeno y Whey.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
